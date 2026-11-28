@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document">https://developer.mozilla.org/en-US/docs/Web/API/Document</a>
  * 
@@ -28,7 +30,7 @@ public class Document extends Node {
      * @param peer
      *            the native JavaScript object
      */
-    Document( Object peer ) {
+    Document( JSValue peer ) {
         super( peer );
     }
 
@@ -62,7 +64,7 @@ public class Document extends Node {
      * @return the body
      */
     public HTMLElement body() {
-        Object obj = get( "body" );
+        JSValue obj = get( "body" );
         if( obj == null ) {
             return null;
         }

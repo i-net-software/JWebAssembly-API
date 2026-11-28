@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * https://developer.mozilla.org/en-US/docs/Web/API/HTMLAreaElement
  * 
@@ -28,7 +30,7 @@ public class HTMLAreaElement extends HTMLElement {
      * @param peer
      *            the native DOM object
      */
-    HTMLAreaElement( Object peer ) {
+    HTMLAreaElement( JSValue peer ) {
         super( peer );
     }
 

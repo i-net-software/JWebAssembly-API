@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement
  * 
@@ -28,7 +30,7 @@ public class HTMLCanvasElement extends HTMLElement {
      * @param peer
      *            the native DOM object
      */
-    HTMLCanvasElement( Object peer ) {
+    HTMLCanvasElement( JSValue peer ) {
         super( peer );
     }
 

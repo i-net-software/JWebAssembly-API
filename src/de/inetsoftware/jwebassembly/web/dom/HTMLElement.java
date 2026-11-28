@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import de.inetsoftware.jwebassembly.web.css.CSSStyleDeclaration;
 import de.inetsoftware.jwebassembly.web.event.EventListener;
 
@@ -31,7 +32,7 @@ public class HTMLElement extends Element {
      * @param peer
      *            the native DOM object
      */
-    HTMLElement( Object peer ) {
+    HTMLElement( JSValue peer ) {
         super( peer );
     }
 
@@ -47,7 +48,7 @@ public class HTMLElement extends Element {
      * @return the wrapper
      */
     @SuppressWarnings( "unchecked" )
-    static <T extends HTMLElement> T createWrapper( String tagName, Object peer ) {
+    static <T extends HTMLElement> T createWrapper( String tagName, JSValue peer ) {
         switch( tagName ) {
             case "a":
                 return (T)new HTMLAnchorElement( peer );

@@ -16,10 +16,10 @@
 package de.inetsoftware.jwebassembly.web;
 
 /**
- * Placeholder for a DOMString in the API
+ * Placeholder for a DOMString in the API, a native JavaScript string.
  *
  * @author Volker Berlin
  */
-public interface DOMString {
+public interface DOMString extends JSValue {
 
 }

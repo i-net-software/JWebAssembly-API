@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * https://developer.mozilla.org/en-US/docs/Web/API/Text
  * 
@@ -28,7 +30,7 @@ public class Text extends CharacterData {
      * @param peer
      *            the native JavaScript object
      */
-    Text( Object peer ) {
+    Text( JSValue peer ) {
         super( peer );
     }
 

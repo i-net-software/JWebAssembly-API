@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.css;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import javax.annotation.Nonnull;
 
 import de.inetsoftware.jwebassembly.web.JSObject;
@@ -29,7 +30,7 @@ public class CSSStyleDeclaration extends JSObject {
     /**
      * @param peer the native JavaScript object
      */
-    public CSSStyleDeclaration( Object peer ) {
+    public CSSStyleDeclaration( JSValue peer ) {
         super( peer );
     }
 

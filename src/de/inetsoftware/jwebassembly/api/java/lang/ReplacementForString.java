@@ -15,10 +15,12 @@
  */
 package de.inetsoftware.jwebassembly.api.java.lang;
 
+import de.inetsoftware.jwebassembly.api.annotation.GcMode;
 import de.inetsoftware.jwebassembly.api.annotation.Import;
 import de.inetsoftware.jwebassembly.api.annotation.Partial;
 import de.inetsoftware.jwebassembly.api.annotation.Replace;
 import de.inetsoftware.jwebassembly.web.DOMString;
+import de.inetsoftware.jwebassembly.web.JSValue;
 
 /**
  * Additional methods for the class java.lang.String.
@@ -50,11 +52,48 @@ class ReplacementForString {
     private static native DOMString fromChars( char[] value );
 
     /**
+     * Create a DOMString from a char array with GC. JavaScript can not read a WebAssembly GC array. That the characters
+     * are appended one by one.
+     *
+     * @param value
+     *            the characters of the string
+     * @return the DOMString
+     */
+    @Replace( value = "java/lang/String.fromChars([C)Lde/inetsoftware/jwebassembly/web/DOMString;", gc = GcMode.GC )
+    private static DOMString fromCharsGC( char[] value ) {
+        DOMString str = emptyDomString();
+        for( int i = 0; i < value.length; i++ ) {
+            str = appendChar( str, value[i] );
+        }
+        return str;
+    }
+
+    /**
+     * Create an empty JavaScript string.
+     *
+     * @return the empty string
+     */
+    @Import( module = "Web", name = "emptyString", js = "()=>''" )
+    private static native DOMString emptyDomString();
+
+    /**
+     * Append a character to a JavaScript string.
+     *
+     * @param str
+     *            the JavaScript string
+     * @param ch
+     *            the character code
+     * @return the new JavaScript string
+     */
+    @Import( module = "Web", name = "appendChar", js = "(s,c)=>s+String.fromCharCode(c)" )
+    private static native DOMString appendChar( DOMString str, int ch );
+
+    /**
      * Getter and factory for DOMStrings.
      * @return the string
      */
     @Replace( "de/inetsoftware/jwebassembly/web/JSObject.domString(Ljava/lang/String;)Lde/inetsoftware/jwebassembly/web/DOMString;" )
-    private Object domString() {
+    private DOMString domString() {
         DOMString domStr = this.domStr; 
         if( domStr == null ) {
             //TODO toCharArray() create a copy which we not need, but it work with Java 8 and 11. A better solution can be a multi release jar file.
@@ -77,26 +116,72 @@ class ReplacementForString {
                     "var a=new Array(l);" + //
                     "for(var i=0;i<l;i++){a[i]=d.charCodeAt(i)}" + //
                     "s[2]=Object.seal(a)}" )
-    private static native void toChars( Object domStr, char[] chars );
+    private static native void toChars( JSValue domStr, char[] chars );
 
     /**
      * Convert the native string (JavaScript) into a Java String.
-     * 
+     *
      * @param domStr
      *            the native string
      * @return the java string
      */
-    @Replace( "de/inetsoftware/jwebassembly/web/JSObject.toJavaString(Ljava/lang/Object;)Ljava/lang/String;" )
-    private static String toJavaString( Object domStr ) {
+    @Replace( value = "de/inetsoftware/jwebassembly/web/JSObject.toJavaString(Lde/inetsoftware/jwebassembly/web/JSValue;)Ljava/lang/String;", gc = GcMode.NON_GC )
+    private static String toJavaString( JSValue domStr ) {
+        if( domStr == null ) {
+            return null;
+        }
         // create a char arrays object
         char[] chars = new char[0];
         // inject the characters from the domStr
         toChars( domStr, chars );
-        
+
         String str = new String( chars );
         //TODO cache the native string: str.domStr = domStr;
         return str;
     }
+
+    /**
+     * Convert the native string (JavaScript) into a Java String with GC. JavaScript can not create or write a
+     * WebAssembly GC array. That the characters are read one by one.
+     *
+     * @param domStr
+     *            the native string
+     * @return the java string
+     */
+    @Replace( value = "de/inetsoftware/jwebassembly/web/JSObject.toJavaString(Lde/inetsoftware/jwebassembly/web/JSValue;)Ljava/lang/String;", gc = GcMode.GC )
+    private static String toJavaStringGC( JSValue domStr ) {
+        if( domStr == null ) {
+            return null;
+        }
+        int length = jsLength( domStr );
+        char[] chars = new char[length];
+        for( int i = 0; i < length; i++ ) {
+            chars[i] = (char)charCodeAt( domStr, i );
+        }
+        return new String( chars );
+    }
+
+    /**
+     * Get the length of a JavaScript string.
+     *
+     * @param str
+     *            the JavaScript string
+     * @return the length
+     */
+    @Import( module = "Web", name = "length", js = "(s)=>s.length" )
+    private static native int jsLength( JSValue str );
+
+    /**
+     * Get a character code of a JavaScript string.
+     *
+     * @param str
+     *            the JavaScript string
+     * @param idx
+     *            the index of the character
+     * @return the character code
+     */
+    @Import( module = "Web", name = "charCodeAt", js = "(s,i)=>s.charCodeAt(i)" )
+    private static native int charCodeAt( JSValue str, int idx );
 
     /**
      * Placeholder for existing public method.

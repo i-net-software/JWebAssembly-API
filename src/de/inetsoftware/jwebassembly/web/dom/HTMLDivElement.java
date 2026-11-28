@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement
  * 
@@ -28,7 +30,7 @@ public class HTMLDivElement extends HTMLElement {
      * @param peer
      *            the native DOM object
      */
-    HTMLDivElement( Object peer ) {
+    HTMLDivElement( JSValue peer ) {
         super( peer );
     }
 

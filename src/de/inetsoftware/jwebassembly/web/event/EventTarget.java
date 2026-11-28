@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.event;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import javax.annotation.Nonnull;
 
 import de.inetsoftware.jwebassembly.api.annotation.Import;
@@ -34,7 +35,7 @@ public class EventTarget extends JSObject {
      * @param peer
      *            the native JavaScript object
      */
-    protected EventTarget( Object peer ) {
+    protected EventTarget( JSValue peer ) {
         super( peer );
     }
 
@@ -46,7 +47,7 @@ public class EventTarget extends JSObject {
      * @param event
      *            the event
      */
-    private static void wasm_dispatchEvent( EventListener listener, Object event ) {
+    private static void wasm_dispatchEvent( EventListener listener, JSValue event ) {
         listener.handleEvent( new Event( event ) );
     }
 
@@ -61,8 +62,8 @@ public class EventTarget extends JSObject {
      *            the listener
      */
     @Import( module = WEB, js = "(o,t,l)=>o.addEventListener(t,e=>{console.log('log: ' + e);wasmImports.instance.exports.wasm_dispatchEvent(l,e)})", //
-                    callbacks = "de/inetsoftware/jwebassembly/web/event/EventTarget.wasm_dispatchEvent(Lde/inetsoftware/jwebassembly/web/event/EventListener;Ljava/lang/Object;)V" )
-    private native static void addEventListener0( Object peer, DOMString type, EventListener listener );
+                    callbacks = "de/inetsoftware/jwebassembly/web/event/EventTarget.wasm_dispatchEvent(Lde/inetsoftware/jwebassembly/web/event/EventListener;Lde/inetsoftware/jwebassembly/web/JSValue;)V" )
+    private native static void addEventListener0( JSValue peer, DOMString type, EventListener listener );
 
     /**
      * https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener

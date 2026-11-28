@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element">https://developer.mozilla.org/en-US/docs/Web/API/Element</a>
  * 
@@ -28,7 +30,7 @@ public class Element extends Node {
      * @param peer
      *            the native JavaScript object
      */
-    Element( Object peer ) {
+    Element( JSValue peer ) {
         super( peer );
     }
 

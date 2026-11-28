@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import de.inetsoftware.jwebassembly.api.annotation.Import;
 import de.inetsoftware.jwebassembly.web.DOMString;
 import de.inetsoftware.jwebassembly.web.JSObject;
@@ -32,7 +33,7 @@ public abstract class Window extends JSObject {
      * @param peer
      *            the native JavaScript object
      */
-    Window( Object peer ) {
+    Window( JSValue peer ) {
         super( peer );
     }
 
@@ -48,7 +49,7 @@ public abstract class Window extends JSObject {
      * @return the return value
      */
     @Import( module = WEB, js = "(m,p1)=>window[m](p1)" )
-    private static native <T> T win_invoke0( DOMString methodName, Object param1 );
+    private static native JSValue win_invoke0( DOMString methodName, JSValue param1 );
 
     /**
      * <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/document">https://developer.mozilla.org/en-US/docs/Web/API/Window/document</a>

@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import de.inetsoftware.jwebassembly.web.JSObject;
 
 /**
@@ -30,7 +31,7 @@ public class Navigator extends JSObject {
      * @param peer
      *            the native JavaScript object
      */
-    Navigator( Object peer ) {
+    Navigator( JSValue peer ) {
         super( peer );
     }
 

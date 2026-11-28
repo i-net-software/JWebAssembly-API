@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * https://developer.mozilla.org/en-US/docs/Web/API/CharacterData
  * 
@@ -28,7 +30,7 @@ public class CharacterData extends Node {
      * @param peer
      *            the native JavaScript object
      */
-    CharacterData( Object peer ) {
+    CharacterData( JSValue peer ) {
         super( peer );
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 - 2022 Volker Berlin (i-net software)
+ * Copyright 2019 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,7 +21,7 @@ import de.inetsoftware.jwebassembly.api.annotation.Import;
 
 /**
  * The base type for all wrapped JavaScript objects.
- * 
+ *
  * @author Volker Berlin
  */
 public class JSObject {
@@ -32,48 +32,42 @@ public class JSObject {
     /**
      * Native object from JavaScript.
      */
-    protected final Object      peer;
+    protected final JSValue     peer;
 
     /**
      * Create a Java instance as wrapper of the JavaScript object.
-     * 
+     *
      * @param peer
      *            the native JavaScript object
      */
-    protected JSObject( Object peer ) {
+    protected JSObject( JSValue peer ) {
         this.peer = peer;
     }
 
     /**
      * Native get a JavaScript property value by name from global variable window.
-     * 
-     * @param <T>
-     *            the return type
+     *
      * @param propName
      *            the name of the property as DOMString
      * @return the value of the property
      */
     @Import( module = WEB, js = "(p)=>window[p]" )
-    private static native <T> T win_get0( DOMString propName );
+    private static native JSValue win_get0( DOMString propName );
 
     /**
      * Get a JavaScript property value by name from global variable window.
-     * 
-     * @param <T>
-     *            the return type
+     *
      * @param propName
      *            the name of the property as DOMString
      * @return the value of the property
      */
-    protected static <T> T win_get( @Nonnull String propName ) {
+    protected static JSValue win_get( @Nonnull String propName ) {
         return win_get0( domString( propName ) );
     }
 
     /**
      * Native get a JavaScript property value by name.
-     * 
-     * @param <T>
-     *            the return type
+     *
      * @param peer
      *            the JavaScript object
      * @param propName
@@ -81,13 +75,11 @@ public class JSObject {
      * @return the value of the property
      */
     @Import( module = WEB, js = "(o,p)=>o[p]" )
-    private static native <T> T get0( Object peer, DOMString propName );
+    private static native JSValue get0( JSValue peer, DOMString propName );
 
     /**
      * Native get a JavaScript property value by name.
-     * 
-     * @param <T>
-     *            the return type
+     *
      * @param peer
      *            the JavaScript object
      * @param propName
@@ -95,24 +87,22 @@ public class JSObject {
      * @return the value of the property
      */
     @Import( module = WEB, js = "(o,p)=>o[p]" )
-    private static native int get1( Object peer, DOMString propName );
+    private static native int get1( JSValue peer, DOMString propName );
 
     /**
      * Get the value of a property of this object.
-     * 
-     * @param <T>
-     *            the return type
+     *
      * @param propName
      *            the name of the property
      * @return the value of the property
      */
-    protected <T> T get( @Nonnull String propName ) {
+    protected JSValue get( @Nonnull String propName ) {
         return get0( peer, domString( propName ) );
     }
 
     /**
      * Get the value of a property as Java String
-     * 
+     *
      * @param propName
      *            the name of the property
      * @return the value of the property
@@ -123,7 +113,7 @@ public class JSObject {
 
     /**
      * Get the value of a property as prinitive int
-     * 
+     *
      * @param propName
      *            the name of the property
      * @return the value of the property
@@ -134,7 +124,7 @@ public class JSObject {
 
     /**
      * Native set a JavaScript property value by name.
-     * 
+     *
      * @param peer
      *            the JavaScript object
      * @param propName
@@ -143,11 +133,11 @@ public class JSObject {
      *            the value of the property
      */
     @Import( module = WEB, js = "(o,p,v)=>o[p]=v" )
-    private static native void set0( Object peer, @Nonnull DOMString propName, DOMString value );
+    private static native void set0( JSValue peer, @Nonnull DOMString propName, DOMString value );
 
     /**
      * Set the value of a property of this object.
-     * 
+     *
      * @param propName
      *            the name of the property
      * @param value
@@ -159,9 +149,7 @@ public class JSObject {
 
     /**
      * Native invoke a JavaScript method with one parameter.
-     * 
-     * @param <T>
-     *            the return type
+     *
      * @param peer
      *            the JavaScript object
      * @param methodName
@@ -171,41 +159,64 @@ public class JSObject {
      * @return the return value
      */
     @Import( module = WEB, js = "(o,m,p1)=>o[m](p1)" )
-    private static native <T> T invoke0( Object peer, DOMString methodName, Object param1 );
+    private static native JSValue invoke0( JSValue peer, DOMString methodName, JSValue param1 );
 
     /**
-     * Invoke a JavaScript method with one string parameter of this object.
-     * 
-     * @param <T>
-     *            the return type
+     * Native invoke a JavaScript method with one int parameter.
+     *
+     * @param peer
+     *            the JavaScript object
      * @param methodName
      *            the method name
      * @param param1
      *            the parameter
      * @return the return value
      */
-    protected <T> T invoke( @Nonnull String methodName, String param1 ) {
+    @Import( module = WEB, js = "(o,m,p1)=>o[m](p1)" )
+    private static native JSValue invoke1( JSValue peer, DOMString methodName, int param1 );
+
+    /**
+     * Invoke a JavaScript method with one string parameter of this object.
+     *
+     * @param methodName
+     *            the method name
+     * @param param1
+     *            the parameter
+     * @return the return value
+     */
+    protected JSValue invoke( @Nonnull String methodName, String param1 ) {
         return invoke( methodName, domString( param1 ) );
     }
 
     /**
-     * Invoke a JavaScript method with one non string parameter of this object.
-     * 
-     * @param <T>
-     *            the return type
+     * Invoke a JavaScript method with one native JavaScript parameter of this object.
+     *
      * @param methodName
      *            the method name
      * @param param1
      *            the parameter
      * @return the return value
      */
-    protected <T> T invoke( @Nonnull String methodName, Object param1 ) {
+    protected JSValue invoke( @Nonnull String methodName, JSValue param1 ) {
         return invoke0( peer, domString( methodName ), param1 );
     }
 
     /**
+     * Invoke a JavaScript method with one int parameter of this object.
+     *
+     * @param methodName
+     *            the method name
+     * @param param1
+     *            the parameter
+     * @return the return value
+     */
+    protected JSValue invoke( @Nonnull String methodName, int param1 ) {
+        return invoke1( peer, domString( methodName ), param1 );
+    }
+
+    /**
      * Get the dom string from a java string https://developer.mozilla.org/de/docs/Web/API/DOMString
-     * 
+     *
      * @param str
      *            the Java string
      * @return dom string
@@ -222,14 +233,26 @@ public class JSObject {
     }
 
     /**
+     * Get the dom string from a java string. A null value returns null. This is used from the compiler for exported
+     * functions with String in the signature.
+     *
+     * @param str
+     *            the Java string or null
+     * @return dom string or null
+     */
+    public static DOMString toDomString( String str ) {
+        return str == null ? null : domString( str );
+    }
+
+    /**
      * Convert the native string (JavaScript) into a Java String.
-     * 
+     *
      * @param str
      *            the native string
      * @return the java string
      */
-    public static String toJavaString( @Nonnull Object str ) {
-        // "str" is of type Object because any cast of an external type to any Java type would fail currently
+    public static String toJavaString( @Nonnull JSValue str ) {
+        // in pure Java the value is a DOMString from domString() or an object of the emulator
         return str.toString();
     }
 }

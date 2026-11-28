@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.event;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import de.inetsoftware.jwebassembly.web.JSObject;
 
 /**
@@ -30,7 +31,7 @@ public class Event extends JSObject {
      * @param peer
      *            the native JavaScript object
      */
-    Event( Object peer ) {
+    Event( JSValue peer ) {
         super( peer );
     }
 }

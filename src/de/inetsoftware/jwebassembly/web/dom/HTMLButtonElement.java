@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement
  * 
@@ -28,7 +30,7 @@ public class HTMLButtonElement extends HTMLElement {
      * @param peer
      *            the native DOM object
      */
-    HTMLButtonElement( Object peer ) {
+    HTMLButtonElement( JSValue peer ) {
         super( peer );
     }
 

@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import de.inetsoftware.jwebassembly.web.event.EventTarget;
 
 /**
@@ -57,7 +58,7 @@ public class Node extends EventTarget {
      * @param peer
      *            the native JavaScript object
      */
-    Node( Object peer ) {
+    Node( JSValue peer ) {
         super( peer );
     }
 

@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
 import de.inetsoftware.jwebassembly.web.JSObject;
 
 /**
@@ -30,7 +31,7 @@ public class NodeList extends JSObject {
      * @param peer
      *            the native JavaScript object
      */
-    NodeList( Object peer ) {
+    NodeList( JSValue peer ) {
         super( peer );
     }
 
@@ -51,7 +52,7 @@ public class NodeList extends JSObject {
      * @return the item
      */
     public Node item( int idx ) {
-        Object peer = invoke( "item", idx );
+        JSValue peer = invoke( "item", idx );
         HTMLElement node = new HTMLElement( peer );
         switch( node.nodeType() ) {
             case Node.ELEMENT_NODE:

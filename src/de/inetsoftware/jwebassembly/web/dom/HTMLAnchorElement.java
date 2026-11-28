@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.web.dom;
 
+import de.inetsoftware.jwebassembly.web.JSValue;
+
 /**
  * https://developer.mozilla.org/en-US/docs/Web/API/HTMLAnchorElement
  * 
@@ -28,7 +30,7 @@ public class HTMLAnchorElement extends HTMLElement {
      * @param peer
      *            the native DOM object
      */
-    HTMLAnchorElement( Object peer ) {
+    HTMLAnchorElement( JSValue peer ) {
         super( peer );
     }
 
