@@ -15,6 +15,7 @@
  */
 package de.inetsoftware.jwebassembly.api.java.lang;
 
+import de.inetsoftware.jwebassembly.api.annotation.GcMode;
 import de.inetsoftware.jwebassembly.api.annotation.Import;
 import de.inetsoftware.jwebassembly.api.annotation.Replace;
 
@@ -42,10 +43,17 @@ class ReplacementForObject {
     }
 
     /**
-     * Replacement for {@link Object#clone()}
+     * Replacement for {@link Object#clone()} without GC. With GC the compiler creates the code for all types because
+     * JavaScript can not clone a WebAssembly GC struct.
      */
-    @Import( js="(val)=>Object.assign({},val)")
-    @Replace( "java/lang/Object.clone()Ljava/lang/Object;" )
+    @Import( js = "(v)=>{" //
+                    + "var c=Object.assign({},v);" // shallow copy of all fields, [0] is the vtable
+                    + "c[1]=0;" // a new identity hash code
+                    + "var a=v[2];" // the data of a Java array
+                    + "if(Array.isArray(a))c[2]=Object.seal(a.slice());" //
+                    + "else if(ArrayBuffer.isView(a))c[2]=a.slice();" //
+                    + "return c}" )
+    @Replace( value = "java/lang/Object.clone()Ljava/lang/Object;", gc = GcMode.NON_GC )
     private static native Object clone0();
 
     /**
