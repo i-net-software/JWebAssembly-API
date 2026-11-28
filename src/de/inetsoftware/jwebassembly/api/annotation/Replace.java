@@ -49,4 +49,10 @@ public @interface Replace {
      * @return the maximum version
      */
     int maxVersion() default 0;
+
+    /**
+     * The output mode for which this replacement should be applied. The default {@link GcMode#ANY} means no constraint.
+     * @return the GC mode
+     */
+    GcMode gc() default GcMode.ANY;
 }
