@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 - 2023 Volker Berlin (i-net software)
+ * Copyright 2020 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -102,6 +102,14 @@ class ReplacementForThread {
     }
 
     /**
+     * Replacement for setNativeName() in Java 9 and higher.
+     */
+    @Replace( "java/lang/Thread.setNativeName(Ljava/lang/String;)V" )
+    static void setNativeName( Thread THIS, String name ) {
+        // nothing
+    }
+
+    /**
      * Replacement for interrupt0().
      */
     @Replace( "java/lang/Thread.interrupt0()V" )
@@ -121,7 +129,7 @@ class ReplacementForThread {
      * Replacement for interrupt0().
      */
     @Replace( "java/lang/Thread.start()V" )
-    static void start() {
+    static void start( Thread THIS ) {
         throw new UnsupportedOperationException();
     }
 

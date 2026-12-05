@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Volker Berlin (i-net software)
+ * Copyright 2023 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,10 +25,11 @@ import de.inetsoftware.jwebassembly.api.annotation.Replace;
 class ReplacementForField {
 
     /**
-     * Replacement for acquireMethodAccessor().
+     * Replacement for acquireFieldAccessor(boolean). The parameter must match the original signature, else the local
+     * variable slots does not match.
      */
     @Replace( "java/lang/reflect/Field.acquireFieldAccessor(Z)Ljdk/internal/reflect/FieldAccessor;" )
-    private Object acquireMethodAccessor() {
+    private Object acquireFieldAccessor( boolean overrideFinalCheck ) {
         throw new UnsupportedOperationException();
     }
 }

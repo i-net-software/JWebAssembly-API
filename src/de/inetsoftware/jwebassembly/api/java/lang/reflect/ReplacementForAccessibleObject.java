@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Volker Berlin (i-net software)
+ * Copyright 2023 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,6 +30,15 @@ class ReplacementForAccessibleObject {
     @Replace( "java/lang/reflect/AccessibleObject.<clinit>()V" )
     private static void init() {
         // nothing
+    }
+
+    /**
+     * Replacement for checkCanSetAccessible() in Java 9 and higher. There is no module system in WebAssembly. The
+     * original code references MethodHandle.class which pulls in the implementation of java.lang.invoke.
+     */
+    @Replace( "java/lang/reflect/AccessibleObject.checkCanSetAccessible(Ljava/lang/Class;Ljava/lang/Class;Z)Z" )
+    private boolean checkCanSetAccessible( Class<?> caller, Class<?> declaringClass, boolean throwExceptionIfDenied ) {
+        return true;
     }
 
     /**
