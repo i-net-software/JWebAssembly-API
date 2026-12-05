@@ -47,4 +47,13 @@ public class ReplacementForVM {
     static long getNanoTimeAdjustment(long offsetInSeconds) {
         return 0;
     }
+
+    /**
+     * Replacement for {@link VM.getSavedProperty(String)}. The original throws an IllegalStateException because
+     * System.initPhase1() is never called in WebAssembly. There are no saved system properties.
+     */
+    @Replace( "jdk/internal/misc/VM.getSavedProperty(Ljava/lang/String;)Ljava/lang/String;" )
+    static String getSavedProperty( String key ) {
+        return null;
+    }
 }
