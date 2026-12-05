@@ -92,6 +92,12 @@ jar {
     }
 }
 
+javadoc {
+    // The replacement classes reference JDK internals (e.g. sun.util.calendar).
+    // javac compiles with -source 8 and ignores the module boundaries, javadoc must do the same on Java 9+.
+    options.source = '8'
+}
+
 task sourcesJar(type: Jar, dependsOn: classes) {
     archiveClassifier = 'sources'
     from sourceSets.main.java
