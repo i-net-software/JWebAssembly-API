@@ -113,9 +113,9 @@ class ReplacementForString {
      */
     @Import( module = "Web", name = "toChars", js = "(d,s)=>{" + //
                     "var l=d.length;" + //
-                    "var a=new Array(l);" + //
+                    "var a=new Uint16Array(l);" + // like a char[] created by the compiler
                     "for(var i=0;i<l;i++){a[i]=d.charCodeAt(i)}" + //
-                    "s[2]=Object.seal(a)}" )
+                    "s[2]=a}" )
     private static native void toChars( JSValue domStr, char[] chars );
 
     /**
