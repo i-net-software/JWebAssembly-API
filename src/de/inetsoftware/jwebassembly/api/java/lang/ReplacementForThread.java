@@ -70,6 +70,21 @@ class ReplacementForThread {
     private static native void createCurrentThread( String name );
 
     /**
+     * Replacement for isCCLOverridden(Class). The original is only needed for the permission check of a
+     * SecurityManager. But it is called in the constructor of every thread, also of the current thread, and it pulls
+     * a ConcurrentHashMap, ThreadLocalRandom, reflection and permissions into the module. There is never a
+     * SecurityManager in WebAssembly.
+     *
+     * @param cl
+     *            the class of the thread
+     * @return always false
+     */
+    @Replace( "java/lang/Thread.isCCLOverridden(Ljava/lang/Class;)Z" )
+    private static boolean isCCLOverridden( Class<?> cl ) {
+        return false;
+    }
+
+    /**
      * Replacement for yield().
      */
     @Replace( "java/lang/Thread.yield()V" )
