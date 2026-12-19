@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 - 2022 Volker Berlin (i-net software)
+ * Copyright 2020 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -92,31 +92,31 @@ class PatchImportMethodVisitor extends MethodVisitor {
             switch( arg.getSort() ) {
                 case Type.BOOLEAN:
                     visitVarInsn( ILOAD, i + off );
-                    visitMethodInsn( INVOKESTATIC, "java/lang/Boolean", "valueOf", "(D)Ljava/lang/Boolean;", false );
+                    visitMethodInsn( INVOKESTATIC, "java/lang/Boolean", "valueOf", "(Z)Ljava/lang/Boolean;", false );
                     break;
                 case Type.CHAR:
                     visitVarInsn( ILOAD, i + off );
-                    visitMethodInsn( INVOKESTATIC, "java/lang/Character", "valueOf", "(D)Ljava/lang/Character;", false );
+                    visitMethodInsn( INVOKESTATIC, "java/lang/Character", "valueOf", "(C)Ljava/lang/Character;", false );
                     break;
                 case Type.BYTE:
                     visitVarInsn( ILOAD, i + off );
-                    visitMethodInsn( INVOKESTATIC, "java/lang/Byte", "valueOf", "(D)Ljava/lang/Byte;", false );
+                    visitMethodInsn( INVOKESTATIC, "java/lang/Byte", "valueOf", "(B)Ljava/lang/Byte;", false );
                     break;
                 case Type.SHORT:
                     visitVarInsn( ILOAD, i + off );
-                    visitMethodInsn( INVOKESTATIC, "java/lang/Short", "valueOf", "(D)Ljava/lang/Short;", false );
+                    visitMethodInsn( INVOKESTATIC, "java/lang/Short", "valueOf", "(S)Ljava/lang/Short;", false );
                     break;
                 case Type.INT:
                     visitVarInsn( ILOAD, i + off );
-                    visitMethodInsn( INVOKESTATIC, "java/lang/Integer", "valueOf", "(D)Ljava/lang/Integer;", false );
+                    visitMethodInsn( INVOKESTATIC, "java/lang/Integer", "valueOf", "(I)Ljava/lang/Integer;", false );
                     break;
                 case Type.FLOAT:
                     visitVarInsn( FLOAD, i + off );
-                    visitMethodInsn( INVOKESTATIC, "java/lang/Float", "valueOf", "(D)Ljava/lang/Float;", false );
+                    visitMethodInsn( INVOKESTATIC, "java/lang/Float", "valueOf", "(F)Ljava/lang/Float;", false );
                     break;
                 case Type.LONG:
                     visitVarInsn( LLOAD, i + off );
-                    visitMethodInsn( INVOKESTATIC, "java/lang/Long", "valueOf", "(D)Ljava/lang/Long;", false );
+                    visitMethodInsn( INVOKESTATIC, "java/lang/Long", "valueOf", "(J)Ljava/lang/Long;", false );
                     off++;
                     break;
                 case Type.DOUBLE:
@@ -149,17 +149,17 @@ class PatchImportMethodVisitor extends MethodVisitor {
                 break;
             case Type.LONG:
                 visitTypeInsn( CHECKCAST, "java/lang/Number" );
-                visitMethodInsn( INVOKEVIRTUAL, "java/lang/Number", "longValue", "()I", false );
+                visitMethodInsn( INVOKEVIRTUAL, "java/lang/Number", "longValue", "()J", false );
                 visitInsn( LRETURN );
                 break;
             case Type.FLOAT:
                 visitTypeInsn( CHECKCAST, "java/lang/Number" );
-                visitMethodInsn( INVOKEVIRTUAL, "java/lang/Number", "floatValue", "()I", false );
+                visitMethodInsn( INVOKEVIRTUAL, "java/lang/Number", "floatValue", "()F", false );
                 visitInsn( FRETURN );
                 break;
             case Type.DOUBLE:
                 visitTypeInsn( CHECKCAST, "java/lang/Number" );
-                visitMethodInsn( INVOKEVIRTUAL, "java/lang/Number", "doubleValue", "()I", false );
+                visitMethodInsn( INVOKEVIRTUAL, "java/lang/Number", "doubleValue", "()D", false );
                 visitInsn( DRETURN );
                 break;
             default:
