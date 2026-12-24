@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Volker Berlin (i-net software)
+ * Copyright 2022 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,8 @@ package de.inetsoftware.jwebassembly.api.java.util.concurrent.locks;
 import de.inetsoftware.jwebassembly.api.annotation.Replace;
 
 /**
- * Replacement methods for the class java.util.concurrent.locks.AbstractQueuedSynchronizer.
+ * Replacement methods for the class java.util.concurrent.locks.AbstractQueuedSynchronizer. The class was rewritten in
+ * Java 14. The new code can be compiled without replacements.
  * 
  * @author Volker Berlin
  */
@@ -27,7 +28,7 @@ class ReplacementForAbstractQueuedSynchronizer {
     /**
      * Replacement for static code.
      */
-    @Replace( "java/util/concurrent/locks/AbstractQueuedSynchronizer.<clinit>()V" )
+    @Replace( value = "java/util/concurrent/locks/AbstractQueuedSynchronizer.<clinit>()V", maxVersion = 13 )
     private static void init() {
         // nothing
     }
@@ -35,7 +36,7 @@ class ReplacementForAbstractQueuedSynchronizer {
     /**
      * Replacement for AbstractQueuedSynchronizer.addWaiter(Node).
      */
-    @Replace( "java/util/concurrent/locks/AbstractQueuedSynchronizer.compareAndSetState(II)Z" )
+    @Replace( value = "java/util/concurrent/locks/AbstractQueuedSynchronizer.compareAndSetState(II)Z", maxVersion = 13 )
     boolean compareAndSetState(int expect, int update) {
         return true;
     }

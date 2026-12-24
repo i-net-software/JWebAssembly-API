@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Volker Berlin (i-net software)
+ * Copyright 2021 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,5 +38,14 @@ class ReplacementForDebug {
     @Replace( "sun/security/util/Debug.Help()V" )
     public static void Help() {
         // nothing
+    }
+
+    /**
+     * Replacement for the details like thread, caller and timestamp in newer Java versions. The original needs a
+     * StackWalker and the date formatter.
+     */
+    @Replace( "sun/security/util/Debug.extraInfo()Ljava/lang/String;" )
+    private static String extraInfo( Object THIS ) {
+        return "";
     }
 }

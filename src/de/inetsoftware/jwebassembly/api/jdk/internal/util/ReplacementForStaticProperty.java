@@ -15,6 +15,8 @@
  */
 package de.inetsoftware.jwebassembly.api.jdk.internal.util;
 
+import java.util.Properties;
+
 import de.inetsoftware.jwebassembly.api.annotation.Replace;
 
 /**
@@ -35,6 +37,21 @@ class ReplacementForStaticProperty {
     @Replace( "jdk/internal/util/StaticProperty.initProperty(Ljava/lang/String;)Ljava/lang/String;" )
     private static String initProperty( String key ) {
         String value = System.getProperty( key );
+        return value == null ? "" : value;
+    }
+
+    /**
+     * Replacement for getProperty(Properties,String) in newer Java versions. It is the successor of initProperty(String).
+     *
+     * @param props
+     *            the system properties
+     * @param key
+     *            the property name
+     * @return the value or an empty string
+     */
+    @Replace( "jdk/internal/util/StaticProperty.getProperty(Ljava/util/Properties;Ljava/lang/String;)Ljava/lang/String;" )
+    private static String getProperty( Properties props, String key ) {
+        String value = props.getProperty( key );
         return value == null ? "" : value;
     }
 }

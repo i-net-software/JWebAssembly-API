@@ -133,6 +133,14 @@ class ReplacementForThread {
     }
 
     /**
+     * Replacement for clearInterruptEvent() in Java 14 and higher.
+     */
+    @Replace( "java/lang/Thread.clearInterruptEvent()V" )
+    static void clearInterruptEvent() {
+        // nothing
+    }
+
+    /**
      * Replacement for interrupt0().
      */
     @Replace( "java/lang/Thread.isInterrupted(Z)Z" )
