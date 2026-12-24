@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 - 2023 Volker Berlin (i-net software)
+ * Copyright 2020 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -60,6 +60,14 @@ class ReplacementForClassLoader {
     @Replace( "java/lang/ClassLoader.getSystemResources(Ljava/lang/String;)Ljava/util/Enumeration;" )
     public static Enumeration<URL> getSystemResources(String name) {
         return Collections.emptyEnumeration();
+    }
+
+    /**
+     * Replacement for getBootstrapResource(String) in Java 8;
+     */
+    @Replace( "java/lang/ClassLoader.getBootstrapResource(Ljava/lang/String;)Ljava/net/URL;" )
+    private static URL getBootstrapResource(String name) {
+        return null;
     }
 
     /**

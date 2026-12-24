@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Volker Berlin (i-net software)
+ * Copyright 2020 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,5 +32,13 @@ public class ReplacementForReflection {
     @Replace( "sun/reflect/Reflection.getCallerClass()Ljava/lang/Class;" )
     private static Class<?> getCallerClass() {
         return Class.class;
+    }
+
+    /**
+     * Replacement for getClassAccessFlags().
+     */
+    @Replace( "sun/reflect/Reflection.getClassAccessFlags(Ljava/lang/Class;)I" )
+    static int getClassAccessFlags( Class<?> c ) {
+        return 0;
     }
 }

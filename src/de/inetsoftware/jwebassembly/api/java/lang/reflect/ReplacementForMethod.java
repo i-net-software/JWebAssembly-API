@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Volker Berlin (i-net software)
+ * Copyright 2023 - 2026 Volker Berlin (i-net software)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,6 +29,14 @@ class ReplacementForMethod {
      */
     @Replace( "java/lang/reflect/Constructor.acquireConstructorAccessor()Ljdk/internal/reflect/ConstructorAccessor;" )
     private Object acquireMethodAccessor() {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
+     * Replacement for acquireConstructorAccessor() in Java 8.
+     */
+    @Replace( "java/lang/reflect/Constructor.acquireConstructorAccessor()Lsun/reflect/ConstructorAccessor;" )
+    private Object acquireConstructorAccessor8() {
         throw new UnsupportedOperationException();
     }
 }
