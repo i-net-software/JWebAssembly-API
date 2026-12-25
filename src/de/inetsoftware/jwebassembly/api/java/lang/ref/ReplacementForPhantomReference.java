@@ -31,4 +31,11 @@ class ReplacementForPhantomReference extends ReplacementForReference {
     private boolean refersTo0( Object o ) {
         return referent == o;
     }
+
+    /**
+     * Replacement for the native method in Java 25.
+     */
+    private void clear0() {
+        referent = null;
+    }
 }

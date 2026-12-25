@@ -17,6 +17,7 @@ package de.inetsoftware.jwebassembly.api.sun.util.calendar;
 
 import java.util.Collections;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import de.inetsoftware.jwebassembly.api.annotation.Replace;
 import sun.util.calendar.ZoneInfo;
@@ -74,6 +75,28 @@ class ReplacementForZoneInfoFile {
     @Replace( "sun/util/calendar/ZoneInfoFile.getZoneIds(I)[Ljava/lang/String;" )
     private static String[] getZoneIds( int rawOffset ) {
         return rawOffset == 0 ? getZoneIds() : new String[0];
+    }
+
+    /**
+     * Replacement for zoneIds() in Java 25 without the time zone database.
+     *
+     * @return the supported ids
+     */
+    @Replace( "sun/util/calendar/ZoneInfoFile.zoneIds()Ljava/util/stream/Stream;" )
+    private static Stream<String> zoneIds() {
+        return Stream.of( getZoneIds() );
+    }
+
+    /**
+     * Replacement for zoneIds(int) in Java 25 without the time zone database.
+     *
+     * @param rawOffset
+     *            the GMT offset in milliseconds
+     * @return the supported ids with the offset
+     */
+    @Replace( "sun/util/calendar/ZoneInfoFile.zoneIds(I)Ljava/util/stream/Stream;" )
+    private static Stream<String> zoneIds( int rawOffset ) {
+        return Stream.of( getZoneIds( rawOffset ) );
     }
 
     /**

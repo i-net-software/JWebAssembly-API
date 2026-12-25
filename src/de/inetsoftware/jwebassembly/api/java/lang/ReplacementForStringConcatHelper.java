@@ -40,4 +40,18 @@ class ReplacementForStringConcatHelper {
         }
         return new byte[index];
     }
+
+    /**
+     * Replacement for {@link StringConcatHelper.newArray(int)} in Java 25.
+     *
+     * @param length
+     *            the length in bytes
+     */
+    @Replace( "java/lang/StringConcatHelper.newArray(I)[B" )
+    static byte[] newArray( int length ) {
+        if( length < 0 ) {
+            throw new OutOfMemoryError( "Overflow: String length out of range" );
+        }
+        return new byte[length];
+    }
 }

@@ -41,4 +41,12 @@ class ReplacementForThreadLocal {
     static void dumpStackIfVirtualThread() {
         // nothing
     }
+
+    /**
+     * Replacement for printStackTrace() in Java 25. It is only called for virtual threads. There are no virtual threads.
+     */
+    @Replace( "java/lang/ThreadLocal.printStackTrace()V" )
+    private static void printStackTrace() {
+        // nothing
+    }
 }

@@ -26,7 +26,7 @@ import de.inetsoftware.jwebassembly.api.annotation.Replace;
  *
  * @author Volker Berlin
  */
-@Partial( value = "java/lang/System$2", minVersion = 17 )
+@Partial( value = "java/lang/System$2", minVersion = 17, maxVersion = 23 )
 class ReplacementForJavaLangAccess {
     // use the methods of the original, only the methods of the virtual threads are replaced
 

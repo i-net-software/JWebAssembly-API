@@ -27,6 +27,8 @@ class ReplacementForThread {
 
     private static Thread current;
 
+    private static Object[] scopedValueCache;
+
     /**
      * Replacement for registerNatives().
      */
@@ -126,6 +128,38 @@ class ReplacementForThread {
     @Replace( "java/lang/Thread.ensureMaterializedForStackWalk(Ljava/lang/Object;)V" )
     static void ensureMaterializedForStackWalk( Object o ) {
         // nothing
+    }
+
+    /**
+     * Replacement for the native method findScopedValueBindings() in Java 25. The original search the bindings on the stack
+     * if the bindings of the thread are lost.
+     *
+     * @return always null, there are no bindings on the stack
+     */
+    @Replace( "java/lang/Thread.findScopedValueBindings()Ljava/lang/Object;" )
+    static Object findScopedValueBindings() {
+        return null;
+    }
+
+    /**
+     * Replacement for the native method scopedValueCache() in Java 25.
+     *
+     * @return the cache of the current thread or null
+     */
+    @Replace( "java/lang/Thread.scopedValueCache()[Ljava/lang/Object;" )
+    static Object[] scopedValueCache() {
+        return scopedValueCache;
+    }
+
+    /**
+     * Replacement for the native method setScopedValueCache() in Java 25.
+     *
+     * @param cache
+     *            the new cache of the current thread
+     */
+    @Replace( "java/lang/Thread.setScopedValueCache([Ljava/lang/Object;)V" )
+    static void setScopedValueCache( Object[] cache ) {
+        scopedValueCache = cache;
     }
 
     /**
