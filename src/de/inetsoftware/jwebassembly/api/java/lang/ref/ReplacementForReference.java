@@ -38,6 +38,13 @@ public class ReplacementForReference {
     }
 
     /**
+     * Replacement for the native method in Java 19 and higher.
+     */
+    private Object get0() {
+        return referent;
+    }
+
+    /**
      * Replacement for the native method in Java 16 and higher.
      */
     private boolean refersTo0( Object o ) {

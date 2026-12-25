@@ -37,10 +37,21 @@ class ReplacementForThread {
     /**
      * Replacement for currentThread().
      */
-    @Replace( "java/lang/Thread.currentThread()Ljava/lang/Thread;" )
+    @Replace( value = "java/lang/Thread.currentThread()Ljava/lang/Thread;", maxVersion = 18 )
     static Thread currentThread() {
         if( current == null ) {
             createCurrentThread( "main" );
+        }
+        return current;
+    }
+
+    /**
+     * Replacement for currentThread() in Java 19 and higher.
+     */
+    @Replace( value = "java/lang/Thread.currentThread()Ljava/lang/Thread;", minVersion = 19 )
+    static Thread currentThread19() {
+        if( current == null ) {
+            createCurrentThread19( "main" );
         }
         return current;
     }
@@ -68,6 +79,64 @@ class ReplacementForThread {
                     + "call $java/lang/Thread.<init>(Ljava/lang/ThreadGroup;Ljava/lang/String;)V " // invoke Thread constructor
     )
     private static native void createCurrentThread( String name );
+
+    /**
+     * Variant of createCurrentThread() for Java 19 and higher. The field priority was moved to Thread$FieldHolder which
+     * is created in the constructor. If the current thread creates itself then the priority of the parent is not used.
+     * @param name the string of the thread name
+     */
+    @WasmTextCode( "struct.new_default java/lang/ThreadGroup " // create object ThreadGroup
+                    + "local.tee 1 " // ThreadGroup
+                    + "call $java/lang/ThreadGroup.<init>()V " // invoke default, private constructor
+                    + "struct.new_default java/lang/Thread " // create object Thread
+                    + "local.tee 2 " // Thread
+                    + "global.set $de/inetsoftware/jwebassembly/api/java/lang/ReplacementForThread.current " // set the currentThread before calling the constructor
+                    + "local.get 2 " // Thread
+                    + "local.get 1 " // ThreadGroup
+                    + "local.get 0 " // name
+                    + "call $java/lang/Thread.<init>(Ljava/lang/ThreadGroup;Ljava/lang/String;)V " // invoke Thread constructor
+    )
+    private static native void createCurrentThread19( String name );
+
+    /**
+     * Replacement for currentCarrierThread() in Java 19 and higher. There are no virtual threads.
+     *
+     * @return the current thread
+     */
+    @Replace( "java/lang/Thread.currentCarrierThread()Ljava/lang/Thread;" )
+    static Thread currentCarrierThread() {
+        return Thread.currentThread();
+    }
+
+    /**
+     * Replacement for the static code of the constants of the virtual threads in Java 19 and higher. The original pulls the
+     * permissions, the security policy and many more into the module.
+     */
+    @Replace( "java/lang/Thread$Constants.<clinit>()V" )
+    private static void initConstants() {
+        // nothing
+    }
+
+    /**
+     * Replacement for the native method ensureMaterializedForStackWalk() in Java 21.
+     *
+     * @param o
+     *            the bindings of the scoped values
+     */
+    @Replace( "java/lang/Thread.ensureMaterializedForStackWalk(Ljava/lang/Object;)V" )
+    static void ensureMaterializedForStackWalk( Object o ) {
+        // nothing
+    }
+
+    /**
+     * Replacement for isVirtual() in Java 19 and higher.
+     *
+     * @return always false
+     */
+    @Replace( "java/lang/Thread.isVirtual()Z" )
+    public final boolean isVirtual() {
+        return false;
+    }
 
     /**
      * Replacement for isCCLOverridden(Class). The original is only needed for the permission check of a
@@ -153,6 +222,14 @@ class ReplacementForThread {
      */
     @Replace( "java/lang/Thread.start()V" )
     static void start( Thread THIS ) {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
+     * Replacement for start(ThreadContainer) in Java 19 and higher.
+     */
+    @Replace( "java/lang/Thread.start(Ljdk/internal/vm/ThreadContainer;)V" )
+    static void start( Thread THIS, Object container ) {
         throw new UnsupportedOperationException();
     }
 

@@ -32,4 +32,20 @@ class ReplacementForField {
     private Object acquireFieldAccessor( boolean overrideFinalCheck ) {
         throw new UnsupportedOperationException();
     }
+
+    /**
+     * Replacement for acquireFieldAccessor() in Java 21.
+     */
+    @Replace( "java/lang/reflect/Field.acquireFieldAccessor()Ljdk/internal/reflect/FieldAccessor;" )
+    private Object acquireFieldAccessor() {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
+     * Replacement for acquireOverrideFieldAccessor() in Java 21.
+     */
+    @Replace( "java/lang/reflect/Field.acquireOverrideFieldAccessor()Ljdk/internal/reflect/FieldAccessor;" )
+    private Object acquireOverrideFieldAccessor() {
+        throw new UnsupportedOperationException();
+    }
 }
